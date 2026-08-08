@@ -1,0 +1,19 @@
+[Unit]
+Description=xianyu-auto-reply scheduler service
+After=network.target xianyu-backend-web.service xianyu-websocket.service
+Wants=xianyu-backend-web.service xianyu-websocket.service
+
+[Service]
+Type=simple
+User=work
+WorkingDirectory=/opt/xianyu-auto-reply
+Environment=PYTHONPATH=/opt/xianyu-auto-reply
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/xianyu-auto-reply/.env
+ExecStart=/opt/xianyu-auto-reply/venv/bin/python scheduler/main.py
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
